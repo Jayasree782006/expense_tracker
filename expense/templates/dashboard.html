@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.card-modern {
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.income { background: linear-gradient(135deg, #28a745, #5dd39e); }
+.expense { background: linear-gradient(135deg, #dc3545, #ff6b6b); }
+.balance { background: linear-gradient(135deg, #007bff, #4dabf7); }
+
+.table-modern {
+    border-radius: 15px;
+    overflow: hidden;
+}
+.card-modern:hover {
+    transform: translateY(-5px);
+}
+
+.table-modern th {
+    background: #343a40;
+    color: white;
+}
+
+.btn-rounded {
+    border-radius: 20px;
+}
+</style>
+
+<h3 class="mb-4">Dashboard</h3>
+<div class="mb-4">
+
+  <a href="/?filter=today" class="btn btn-outline-primary btn-sm">Today</a>
+  <a href="/?filter=week" class="btn btn-outline-success btn-sm">This Week</a>
+  <a href="/?filter=month" class="btn btn-outline-warning btn-sm">This Month</a>
+  <a href="/" class="btn btn-dark btn-sm">All</a>
+
+</div>
+
+<!-- 🔥 Top Cards -->
+<div class="row mb-4">
+
+  <div class="col-md-4 transition: 0.3s">
+    <div class="card-modern income">
+      <h6>Total Income</h6>
+      <h2>₹{{ total_income }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4 transition: 0.3s">
+    <div class="card-modern expense">
+      <h6>Total Expense</h6>
+      <h2>₹{{ total_expense }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4 transition: 0.3s">
+    <div class="card-modern balance">
+      <h6>Balance</h6>
+      <h2>₹{{ balance }}</h2>
+    </div>
+  </div>
+
+</div>
+<a href="/download/csv/" class="btn btn-success mb-3">
+  Download CSV
+</a>
+<!-- 🔥 Table -->
+<div class="card shadow-lg p-3 table-modern">
+
+  <h5 class="mb-3">Recent Transactions</h5>
+
+  <table class="table table-hover">
+
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for exp in expenses %}
+      <tr>
+        <td>
+          {% if exp.type == "Income" %}
+            <span class="badge bg-success">Income</span>
+          {% else %}
+            <span class="badge bg-danger">Expense</span>
+          {% endif %}
+        </td>
+
+        <td>₹{{ exp.amount }}</td>
+        <td>{{ exp.category }}</td>
+        <td>{{ exp.date }}</td>
+
+        <td>
+         <a href="/edit/{{ exp.id }}/" class="btn btn-warning btn-sm">Edit</a>
+
+<button onclick="confirmDelete({{ exp.id }})"
+  class="btn btn-danger btn-sm">
+  Delete
+</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>
+
+{% endblock %}

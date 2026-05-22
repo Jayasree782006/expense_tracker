@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Login</h3>
+{% if error %}
+<div class="alert alert-danger">
+  {{ error }}
+</div>
+{% endif %}
+<form method="POST">
+  {% csrf_token %}
+
+  <input type="text" name="username" class="form-control mb-2" placeholder="Enter mail-Id" required>
+  <input type="password" name="password" class="form-control mb-2" placeholder="Enter Password" required>
+
+  <button class="btn btn-primary">Login</button>
+</form>
+
+<a href="/register/">Create Account</a>
+
+{% endblock %}

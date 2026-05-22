@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.form-container {
+    max-width: 500px;
+    margin: auto;
+}
+
+.card-custom {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: none;
+}
+
+.input-custom {
+    border-radius: 12px;
+    padding: 10px;
+}
+</style>
+
+<div class="form-container">
+
+  <div class="card card-custom p-4">
+
+    <h3 class="text-center mb-4">Edit Expense</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- Type -->
+      <label>Type</label>
+      <select name="type" class="form-control input-custom mb-3">
+        <option {% if form.instance.type == "Expense" %}selected{% endif %}>Expense</option>
+        <option {% if form.instance.type == "Income" %}selected{% endif %}>Income</option>
+      </select>
+
+      <!-- Amount -->
+      <label>Amount</label>
+      <input type="number" name="amount" value="{{ form.instance.amount }}"
+        class="form-control input-custom mb-3">
+
+      <!-- Category -->
+      <label>Category</label>
+      <select name="category" class="form-control input-custom mb-3">
+        <option {% if form.instance.category == "Food" %}selected{% endif %}>Food</option>
+        <option {% if form.instance.category == "Travel" %}selected{% endif %}>Travel</option>
+        <option {% if form.instance.category == "Shopping" %}selected{% endif %}>Shopping</option>
+        <option {% if form.instance.category == "Bills" %}selected{% endif %}>Bills</option>
+        <option {% if form.instance.category == "Entertainment" %}selected{% endif %}>Entertainment</option>
+        <option {% if form.instance.category == "Health" %}selected{% endif %}>Health</option>
+        <option {% if form.instance.category == "Education" %}selected{% endif %}>Education</option>
+        <option {% if form.instance.category == "Other" %}selected{% endif %}>Other</option>
+      </select>
+
+      <!-- Description -->
+      <label>Description</label>
+      <textarea name="description" class="form-control input-custom mb-4">{{ form.instance.description }}</textarea>
+
+      <button class="btn btn-primary w-100 rounded-pill">
+        Update Expense
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}
